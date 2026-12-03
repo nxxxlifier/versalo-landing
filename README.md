@@ -23,6 +23,15 @@ npm run build    # writes the site to dist/
 npm run preview  # serves dist/ at http://localhost:4321/versalo-landing/
 ```
 
+## Test
+
+```sh
+npm test                                                      # builds, serves locally and tests
+npm test -- https://nxxxlifier.github.io/versalo-landing/     # tests the live page
+```
+
+`tests/page.test.mjs` opens the page in headless Chrome and checks each requirement: the exact headline, three benefit blocks, the pricing card, form errors for an empty name and malformed emails, the success message without a reload, exactly one `generate_lead` event in `dataLayer`, no sideways scrolling at 320, 390, 768 and 1280 px, the meta tags, and no console errors. It needs Google Chrome; set `CHROME_PATH` if Chrome is not in the default macOS location.
+
 ## Publish
 
 Every push to `main` builds the site and publishes it to GitHub Pages through `.github/workflows/deploy.yml`. In the repository settings, Pages must have its source set to "GitHub Actions".
